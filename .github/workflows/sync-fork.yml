@@ -2,24 +2,20 @@ name: Sync Fork
 
 on:
   schedule:
-    # Runs every 6 hours
-    - cron: '0 */6 * * *'
-  workflow_dispatch: # Allows manual trigger
+    - cron: '0 */24 * * *'
+  workflow_dispatch:
 
 jobs:
   sync:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - name: Checkout fork
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
       - name: Sync fork
-        uses: aormsby/Fork-Sync-With-Upstream-action@v1
+        uses: s5/Fork-Sync@v1
         with:
-          target-sync-upstream: true
-          target-branch: develop
-          upstream-sync-interval-minutes: 60
-          upstream-repo: signum-network/signum-node
-          ssh-private-key: ${{ secrets.SYNC_SSH_KEY }}
+          upstream_repo: signum-network/signum-node
+          upstream_branch: develop
+          target_branch: develop
+          github_token: ${{ secrets.GITHUB_TOKEN }}
